@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.excellent.routinecompanion.mapper.WorkPlanMapper">
+
+    <select id="selectPlanList" resultType="com.excellent.routinecompanion.entity.WorkPlan">
+        select wp.*, t.taskName
+        from workplan wp
+        left join task t on wp.taskId = t.taskId
+        <where>
+            <if test="planContent != null and planContent != ''">
+                and wp.content like concat('%', #{planContent}, '%')
+            </if>
+            <if test="finishState != null and finishState != ''">
+                and wp.planState = #{finishState}
+            </if>
+        </where>
+        order by wp.beginTime desc
+    </select>
+
+    <insert id="insertPlan">
+        insert into workplan
+        (userId, taskId, content, beginTime, endTime, completionTime, spendHours, planState)
+        values
+            (#{userId}, #{taskId}, #{content}, #{beginTime}, #{endTime}, 
+             <choose>
+                <when test="completionTime != null and completionTime != ''">
+                    #{completionTime}
+                </when>
+                <otherwise>NULL</otherwise>
+             </choose>,
+             #{spendHours}, #{planState})
+    </insert>
+
+    <update id="updatePlan">
+        update workplan
+        <set>
+            <if test="content != null">content = #{content},</if>
+            <if test="taskId != null">taskId = #{taskId},</if>
+            <if test="beginTime != null">beginTime = #{beginTime},</if>
+            <if test="endTime != null">endTime = #{endTime},</if>
+            <if test="completionTime != null">completionTime = #{completionTime},</if>
+            <if test="spendHours != null">spendHours = #{spendHours},</if>
+            <if test="planState != null">planState = #{planState}</if>
+        </set>
+        where planId = #{planId}
+    </update>
+
+    <delete id="deletePlanBatch">
+        delete from workplan where planId in
+        <foreach collection="idList" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectPlanStatByYear" resultType="java.util.Map">
+        select month(beginTime) as month, count(*) as count
+        from workplan
+        where year(beginTime) = #{year}
+        group by month(beginTime)
+        order by month
+    </select>
+
+    <select id="selectPlanStatByMonth" resultType="java.util.Map">
+        select planState as state, count(*) as count
+        from workplan
+        where year(beginTime) = #{year}
+        group by planState
+    </select>
+</mapper>

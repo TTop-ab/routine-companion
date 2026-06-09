@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.excellent.routinecompanion.mapper.DictDataMapper">
+
+    <select id="selectDictList" resultType="com.excellent.routinecompanion.entity.DictData">
+        select * from dictionary
+        <where>
+            <if test="code != null and code != ''">
+                and code = #{code}
+            </if>
+            <if test="name != null and name != ''">
+                and name like concat('%', #{name}, '%')
+            </if>
+            <if test="typeCode != null and typeCode != ''">
+                and typeCode = #{typeCode}
+            </if>
+        </where>
+    </select>
+
+    <insert id="insertDict">
+        insert into dictionary (code, name, typeCode)
+        values (#{code}, #{name}, #{typeCode})
+    </insert>
+
+    <update id="updateDict">
+        update dictionary
+        <set>
+            <if test="name != null and name != ''">
+                name = #{name},
+            </if>
+            <if test="typeCode != null and typeCode != ''">
+                typeCode = #{typeCode}
+            </if>
+        </set>
+        where code = #{code}
+    </update>
+
+    <delete id="deleteDictBatch">
+        delete from dictionary where code in
+        <foreach collection="codeList" item="code" open="(" separator="," close=")">
+            #{code}
+        </foreach>
+    </delete>
+</mapper>

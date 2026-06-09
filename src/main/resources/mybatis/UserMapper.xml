@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.excellent.routinecompanion.mapper.UserMapper">
+
+    <select id="selectUserByLogin" resultType="com.excellent.routinecompanion.entity.User">
+        select * from user
+        where userId = #{userId} and password = #{password}
+    </select>
+
+    <insert id="insertUser">
+        insert into user
+        (userId, userName, password, userType, enrollDate, telephone, email, address, remark)
+        values
+            (#{userId}, #{userName}, #{password}, #{userType}, #{enrollDate}, #{telephone}, #{email}, #{address}, #{remark})
+    </insert>
+
+    <update id="updatePassword">
+        update user set password = #{newPwd} where userId = #{userId}
+    </update>
+
+    <select id="selectUserList" resultType="com.excellent.routinecompanion.entity.User">
+        select * from user
+        <where>
+            <if test="userId != null and userId != ''">
+                and userId like concat('%', #{userId}, '%')
+            </if>
+            <if test="userName != null and userName != ''">
+                and userName like concat('%', #{userName}, '%')
+            </if>
+        </where>
+        order by enrollDate desc
+    </select>
+
+    <update id="updateUser">
+        update user
+        <set>
+            <if test="userName != null">userName = #{userName},</if>
+            <if test="password != null">password = #{password},</if>
+            <if test="userType != null">userType = #{userType},</if>
+            <if test="enrollDate != null">enrollDate = #{enrollDate},</if>
+            <if test="telephone != null">telephone = #{telephone},</if>
+            <if test="email != null">email = #{email},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="remark != null">remark = #{remark}</if>
+        </set>
+        where userId = #{userId}
+    </update>
+
+    <delete id="deleteUserBatch">
+        delete from user where userId in
+        <foreach collection="idList" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectUserById" resultType="com.excellent.routinecompanion.entity.User">
+        select * from user where userId = #{userId}
+    </select>
+</mapper>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.excellent.routinecompanion.mapper.TaskMapper">
+
+    <select id="selectTaskList" resultType="com.excellent.routinecompanion.entity.Task">
+        select * from task
+        <where>
+            <if test="taskName != null and taskName != ''">
+                and taskName like concat('%', #{taskName}, '%')
+            </if>
+            <if test="taskType != null and taskType != ''">
+                and taskType = #{taskType}
+            </if>
+            <if test="taskState != null and taskState != ''">
+                and taskState = #{taskState}
+            </if>
+            <if test="priority != null and priority != ''">
+                and priority = #{priority}
+            </if>
+        </where>
+        order by beginDate desc
+    </select>
+
+    <insert id="insertTask">
+        insert into task
+        (userId, taskName, taskType, taskState, priority, beginDate, endDate, createDate, completedDate)
+        values
+            (#{userId}, #{taskName}, #{taskType}, #{taskState}, #{priority}, 
+             #{beginDate}, #{endDate}, NOW(), 
+             <choose>
+                <when test="completedDate != null and completedDate != ''">
+                    #{completedDate}
+                </when>
+                <otherwise>NULL</otherwise>
+             </choose>)
+    </insert>
+
+    <update id="updateTask">
+        update task
+        <set>
+            <if test="taskName != null">taskName = #{taskName},</if>
+            <if test="taskType != null">taskType = #{taskType},</if>
+            <if test="taskState != null">taskState = #{taskState},</if>
+            <if test="priority != null">priority = #{priority},</if>
+            <if test="beginDate != null">beginDate = #{beginDate},</if>
+            <if test="endDate != null">endDate = #{endDate},</if>
+            <if test="completedDate != null">completedDate = #{completedDate}</if>
+        </set>
+        where taskId = #{taskId}
+    </update>
+
+    <delete id="deleteTaskBatch">
+        delete from task where taskId in
+        <foreach collection="idList" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectTaskStatByYear" resultType="java.util.Map">
+        select month(beginDate) as month, count(*) as count
+        from task
+        where year(beginDate) = #{year}
+        group by month(beginDate)
+        order by month
+    </select>
+
+    <select id="selectTaskStatByMonth" resultType="java.util.Map">
+        select taskState as state, count(*) as count
+        from task
+        where year(beginDate) = #{year}
+        group by taskState
+    </select>
+</mapper>

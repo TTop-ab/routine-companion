@@ -1,0 +1,268 @@
+
+.page-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 20px 0;
+}
+
+
+.query-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: 3px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+ .query-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 5px;
+}
+
+.query-label {
+  font-size: 14px;
+  color: #4b5563;
+  text-align: right;
+}
+
+.query-input, .query-select {
+  border-radius: 4px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+
+.el-button {
+  transition: all 0.3s;
+}
+
+.add-btn, .edit-btn, .delete-btn, .invalid-btn, .query-btn, .generate-bill-btn {
+  margin-left: 10px;
+}
+
+
+.el-table {
+  width: 100% !important;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  overflow: hidden;
+  table-layout: fixed;
+}
+
+::v-deep .el-table__header {
+  line-height: 36px;
+  background-color: #f0f7ff;
+}
+
+::v-deep .el-table__header th {
+  background-color: transparent;
+  color: #165dff;
+  font-weight: 500;
+  border-bottom: 1px solid #e1e7f5;
+  height: auto !important;
+}
+
+::v-deep .el-table__header .el-table-column--selection .cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+::v-deep .el-table th,
+::v-deep .el-table td {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+::v-deep .el-table__header-wrapper,
+::v-deep .el-table__body-wrapper {
+  width: 100% !important;
+}
+
+::v-deep .el-table .cell {
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+::v-deep .el-table--border th.gutter:last-of-type {
+  display: table-cell !important;
+}
+
+/* 表格特有样式 */
+.data-table {
+  margin-bottom: 1px;
+}
+
+.pagination-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 1px 0;
+  background-color: #f0fdf4;
+  border-radius: 6px;
+}
+
+.page-info {
+  color: #4b5563;
+  font-size: 14px;
+}
+
+
+.form-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  flex: 1;
+  min-width: 250px;
+}
+
+.inline-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.form-label {
+  font-size: 14px;
+  color: #666;
+  white-space: nowrap;
+}
+
+.form-input, .form-select, .form-textarea {
+  flex: 1;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+.form-input1{
+  flex: 1;
+  max-width: 245px;
+  padding: 5px 0px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+.form-textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+
+.required {
+  color: #ff4d4f;
+  margin-left: 4px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+input.invalid, select.invalid, .el-select.invalid ::v-deep .el-input__inner {
+  border-color: #ff4d4f;
+}
+
+.error-message {
+  color: #ff4d4f;
+  font-size: 12px;
+  height: 14px;
+  line-height: 14px;
+  margin-top: 5px;
+}
+
+.date-picker {
+  position: relative;
+  flex: 1;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.btn {
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: none;
+}
+
+.cancel-btn {
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+.cancel-btn:hover {
+  background-color: #e8e8e8;
+}
+
+.submit-btn {
+  background-color: #1890ff;
+  color: #fff;
+}
+
+.submit-btn:hover {
+  background-color: #096dd9;
+}
+
+
+@media (max-width: 768px) {
+  .query-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .query-input, .query-select, .query-btn, 
+  .add-btn, .edit-btn, .delete-btn, .invalid-btn {
+    width: 100%;
+    margin-left: 0;
+  }
+  
+  .year-summary {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+
+.valid {
+  color: #52c41a;
+}
+
+.invalid {
+  color: #ff4d4f;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.full-width-group {
+  width: 100%;
+}
+
+.no-data {
+  text-align: center;
+  padding: 50px 0;
+  color: #9ca3af;
+  font-size: 14px;
+} 
